@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: fast_apply_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fast_apply
+      POSTGRES_USER: fast_apply_user
+      POSTGRES_PASSWORD: fast_apply_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
